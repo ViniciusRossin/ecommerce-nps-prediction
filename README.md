@@ -44,9 +44,9 @@ Arquivo: `data/desafio_nps_fase_1.csv` — 2.500 pedidos, 19 colunas, sem valore
 ```
 .
 ├── data/        # base de dados bruta
-├── notebooks/   # tratamento de dados, EDA e modelo preditivo
-├── models/      # artefatos de modelo treinado (se aplicável)
-├── reports/     # respostas conceituais e relatórios de apoio
+├── notebooks/   # 01_eda.ipynb (tratamento e EDA) e 02_modelo_preditivo.ipynb
+├── models/      # modelo treinado (nps_regressor.joblib)
+├── reports/     # respostas das perguntas do desafio (01 a 04) e figures/ com os gráficos
 └── README.md
 ```
 
@@ -59,14 +59,18 @@ O projeto segue as etapas propostas pelo desafio, nesta ordem:
 | 1 | Entendimento do negócio | ✅ Concluído | [`reports/01_entendimento_negocio.md`](reports/01_entendimento_negocio.md) |
 | 2 | Definição da target | ✅ Concluído | [`reports/02_definicao_target.md`](reports/02_definicao_target.md) |
 | 3 | Análise Exploratória dos Dados (EDA) | ✅ Concluído | [`reports/03_eda.md`](reports/03_eda.md) (resumo de negócio) + [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb) (código) |
-| 4 | Modelo preditivo (opcional) | ⏳ A definir | `notebooks/` + `models/` |
+| 4 | Modelo preditivo (opcional) | ✅ Concluído | [`reports/04_modelo_preditivo.md`](reports/04_modelo_preditivo.md) (resumo de negócio) + [`notebooks/02_modelo_preditivo.ipynb`](notebooks/02_modelo_preditivo.ipynb) (código) + `models/nps_regressor.joblib` (modelo treinado) |
 
 ## Como reproduzir os resultados
 
 1. Clone o repositório: `git clone https://github.com/ViniciusRossin/ecommerce-nps-prediction.git`
 2. Crie um ambiente virtual e instale as dependências: `pip install -r requirements.txt`
-3. Execute os notebooks em `notebooks/` na ordem numérica indicada pelo nome do arquivo
-   (`jupyter notebook notebooks/01_eda.ipynb`). Os gráficos são salvos em `reports/figures/`.
+3. Execute os notebooks em `notebooks/` na ordem numérica:
+   - `01_eda.ipynb` — qualidade dos dados e análise exploratória
+   - `02_modelo_preditivo.ipynb` — treino, avaliação e salvamento do modelo
+
+   Os gráficos são salvos em `reports/figures/` e o modelo em `models/`. Sementes aleatórias fixas
+   (`random_state=42`) garantem os mesmos resultados a cada execução.
 
 ## Relatórios
 
@@ -78,3 +82,17 @@ O projeto segue as etapas propostas pelo desafio, nesta ordem:
   riscos de uso inadequado).
 - [`reports/03_eda.md`](reports/03_eda.md) — análise exploratória em linguagem de negócio (4 perguntas
   numeradas: fatores críticos, o que gera detratores, pontos de ruptura, perfil de cliente).
+- [`reports/04_modelo_preditivo.md`](reports/04_modelo_preditivo.md) — modelo preditivo (7 itens
+  numerados: estratégia, target, variáveis, separação dos dados, escolha do modelo, avaliação e uso
+  na prática).
+
+## Principais resultados
+
+- **NPS da base: −80.** 84% dos clientes são detratores e só 4% são promotores.
+- **Atraso na entrega é o principal fator:** cada dia de atraso custa quase 1 ponto de NPS, e a partir
+  do 2º dia de atraso 94% dos clientes viram detratores. Só 11% dos pedidos chegam no prazo.
+- **Reclamações e contatos com o atendimento** vêm em seguida. O perfil do cliente (idade, região,
+  tempo de casa, valor do pedido) não explica a satisfação.
+- **Modelo preditivo (regressão linear):** prevê a nota com erro médio de 1,35 ponto (32% menos que o
+  baseline) e identifica detratores com AUC de 0,87, permitindo agir antes da pesquisa por meio de
+  faixas de risco.
